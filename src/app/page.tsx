@@ -295,16 +295,15 @@ export default function Home() {
                     About Me
                   </Badge>
                   <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                    Just a guy{" "}
-                    <span className="gradient-text">putting in the work</span>
+                    <span className="gradient-text">About me</span>
                   </h2>
                 </div>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p>
                     I&apos;m Derrick Sinclair, a 19-year-old sophomore at
                     Valdosta State University studying Marketing and Management.
-                    I graduated from Lowndes High School right here in Valdosta
-                    and decided to stay close to home for college.
+                    I graduated from Lowndes High School here in Valdosta
+                    and came to VSU to study business.
                   </p>
                   <p>
                     I&apos;m a hard worker who shows up and puts in the effort,
