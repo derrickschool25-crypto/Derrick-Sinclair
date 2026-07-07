@@ -1,0 +1,665 @@
+     1→"use client";
+     2→
+     3→import { motion } from "framer-motion";
+     4→import {
+     5→  Github,
+     6→  Linkedin,
+     7→  Twitter,
+     8→  Mail,
+     9→  MapPin,
+    10→  ArrowDown,
+    11→  Code2,
+    12→  Sparkles,
+    13→  Layers,
+    14→  Zap,
+    15→  ExternalLink,
+    16→  ChevronRight,
+    17→  Terminal,
+    18→} from "lucide-react";
+    19→import { Button } from "@/components/ui/button";
+    20→import { Card, CardContent } from "@/components/ui/card";
+    21→import { Badge } from "@/components/ui/badge";
+    22→import { Separator } from "@/components/ui/separator";
+    23→
+    24→const fadeInUp = {
+    25→  hidden: { opacity: 0, y: 30 },
+    26→  visible: (i: number) => ({
+    27→    opacity: 1,
+    28→    y: 0,
+    29→    transition: { delay: i * 0.1, duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+    30→  }),
+    31→};
+    32→
+    33→const staggerContainer = {
+    34→  hidden: {},
+    35→  visible: { transition: { staggerChildren: 0.08 } },
+    36→};
+    37→
+    38→const skills = [
+    39→  { name: "JavaScript", category: "Language" },
+    40→  { name: "TypeScript", category: "Language" },
+    41→  { name: "Python", category: "Language" },
+    42→  { name: "React", category: "Framework" },
+    43→  { name: "Next.js", category: "Framework" },
+    44→  { name: "Node.js", category: "Runtime" },
+    45→  { name: "Tailwind CSS", category: "Styling" },
+    46→  { name: "PostgreSQL", category: "Database" },
+    47→  { name: "Git", category: "Tool" },
+    48→  { name: "Docker", category: "Tool" },
+    49→  { name: "AWS", category: "Cloud" },
+    50→  { name: "Figma", category: "Design" },
+    51→];
+    52→
+    53→const projects = [
+    54→  {
+    55→    title: "Project One",
+    56→    description:
+    57→      "A full-stack web application built with modern technologies. Features include real-time updates, responsive design, and seamless user experience.",
+    58→    tags: ["React", "Node.js", "PostgreSQL"],
+    59→    link: "#",
+    60→  },
+    61→  {
+    62→    title: "Project Two",
+    63→    description:
+    64→      "An AI-powered tool that leverages machine learning to deliver intelligent insights and automate complex workflows with ease.",
+    65→    tags: ["Python", "TensorFlow", "FastAPI"],
+    66→    link: "#",
+    67→  },
+    68→  {
+    69→    title: "Project Three",
+    70→    description:
+    71→      "A mobile-first progressive web app with offline support, push notifications, and a beautiful native-like interface.",
+    72→    tags: ["Next.js", "PWA", "Tailwind"],
+    73→    link: "#",
+    74→  },
+    75→];
+    76→
+    77→const timeline = [
+    78→  {
+    79→    period: "Present",
+    80→    title: "Current Role",
+    81→    description: "Building innovative solutions and pushing the boundaries of modern web development.",
+    82→  },
+    83→  {
+    84→    period: "Previous",
+    85→    title: "Previous Experience",
+    86→    description: "Gained deep expertise in full-stack development, cloud architecture, and team leadership.",
+    87→  },
+    88→  {
+    89→    period: "Earlier",
+    90→    title: "Early Career",
+    91→    description: "Started the journey in software development with a focus on clean code and best practices.",
+    92→  },
+    93→];
+    94→
+    95→export default function Home() {
+    96→  return (
+    97→    <div className="min-h-screen flex flex-col relative overflow-hidden">
+    98→      {/* Background effects */}
+    99→      <div className="fixed inset-0 grid-bg pointer-events-none" />
+   100→      <div className="fixed inset-0 radial-glow pointer-events-none" />
+   101→
+   102→      {/* Ambient floating orbs */}
+   103→      <div className="fixed top-20 left-[10%] w-72 h-72 rounded-full bg-primary/5 blur-[100px] animate-pulse-glow pointer-events-none" />
+   104→      <div className="fixed bottom-20 right-[10%] w-96 h-96 rounded-full bg-primary/3 blur-[120px] animate-pulse-glow pointer-events-none" style={{ animationDelay: "1.5s" }} />
+   105→
+   106→      {/* Navigation */}
+   107→      <motion.nav
+   108→        initial={{ opacity: 0, y: -20 }}
+   109→        animate={{ opacity: 1, y: 0 }}
+   110→        transition={{ duration: 0.6 }}
+   111→        className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/60 backdrop-blur-xl"
+   112→      >
+   113→        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+   114→          <a href="#" className="flex items-center gap-2 group">
+   115→            <div className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center group-hover:bg-primary/25 transition-colors">
+   116→              <Terminal className="w-4 h-4 text-primary" />
+   117→            </div>
+   118→            <span className="font-semibold tracking-tight text-sm">
+   119→              derrick<span className="text-primary">.dev</span>
+   120→            </span>
+   121→          </a>
+   122→          <div className="hidden md:flex items-center gap-8 text-sm text-muted-foreground">
+   123→            <a href="#about" className="hover:text-foreground transition-colors">
+   124→              About
+   125→            </a>
+   126→            <a href="#skills" className="hover:text-foreground transition-colors">
+   127→              Skills
+   128→            </a>
+   129→            <a href="#projects" className="hover:text-foreground transition-colors">
+   130→              Projects
+   131→            </a>
+   132→            <a href="#journey" className="hover:text-foreground transition-colors">
+   133→              Journey
+   134→            </a>
+   135→            <a href="#contact" className="hover:text-foreground transition-colors">
+   136→              Contact
+   137→            </a>
+   138→          </div>
+   139→          <a href="#contact">
+   140→            <Button size="sm" className="rounded-full px-5 text-xs font-medium">
+   141→              Let&apos;s Talk
+   142→            </Button>
+   143→          </a>
+   144→        </div>
+   145→      </motion.nav>
+   146→
+   147→      {/* Main content */}
+   148→      <main className="flex-1 pt-16">
+   149→        {/* Hero Section */}
+   150→        <section className="relative min-h-[90vh] flex items-center justify-center px-6">
+   151→          <div className="max-w-4xl mx-auto text-center">
+   152→            <motion.div
+   153→              initial="hidden"
+   154→              animate="visible"
+   155→              variants={staggerContainer}
+   156→              className="space-y-8"
+   157→            >
+   158→              {/* Status badge */}
+   159→              <motion.div variants={fadeInUp} custom={0}>
+   160→                <Badge
+   161→                  variant="outline"
+   162→                  className="rounded-full px-4 py-1.5 text-xs font-medium border-primary/30 bg-primary/5 text-primary/90"
+   163→                >
+   164→                  <Sparkles className="w-3 h-3 mr-1.5" />
+   165→                  Available for opportunities
+   166→                </Badge>
+   167→              </motion.div>
+   168→
+   169→              {/* Name */}
+   170→              <motion.h1
+   171→                variants={fadeInUp}
+   172→                custom={1}
+   173→                className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[0.95]"
+   174→              >
+   175→                <span className="text-foreground">Derrick</span>
+   176→                <br />
+   177→                <span className="gradient-text">Sinclair</span>
+   178→              </motion.h1>
+   179→
+   180→              {/* Tagline */}
+   181→              <motion.p
+   182→                variants={fadeInUp}
+   183→                custom={2}
+   184→                className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
+   185→              >
+   186→                Creative developer & digital craftsman. Building elegant
+   187→                solutions at the intersection of design and technology.
+   188→              </motion.p>
+   189→
+   190→              {/* CTA Buttons */}
+   191→              <motion.div
+   192→                variants={fadeInUp}
+   193→                custom={3}
+   194→                className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+   195→              >
+   196→                <a href="#projects">
+   197→                  <Button
+   198→                    size="lg"
+   199→                    className="rounded-full px-8 text-sm font-medium gap-2"
+   200→                  >
+   201→                    View My Work
+   202→                    <ChevronRight className="w-4 h-4" />
+   203→                  </Button>
+   204→                </a>
+   205→                <a href="#about">
+   206→                  <Button
+   207→                    variant="outline"
+   208→                    size="lg"
+   209→                    className="rounded-full px-8 text-sm font-medium"
+   210→                  >
+   211→                    Learn More
+   212→                  </Button>
+   213→                </a>
+   214→              </motion.div>
+   215→
+   216→              {/* Social links */}
+   217→              <motion.div
+   218→                variants={fadeInUp}
+   219→                custom={4}
+   220→                className="flex justify-center gap-3 pt-2"
+   221→              >
+   222→                {[
+   223→                  { icon: Github, href: "https://github.com/derrickschool25-crypto", label: "GitHub" },
+   224→                  { icon: Linkedin, href: "#", label: "LinkedIn" },
+   225→                  { icon: Twitter, href: "#", label: "Twitter" },
+   226→                  { icon: Mail, href: "mailto:hello@derrick.dev", label: "Email" },
+   227→                ].map(({ icon: Icon, href, label }) => (
+   228→                  <a
+   229→                    key={label}
+   230→                    href={href}
+   231→                    aria-label={label}
+   232→                    className="w-10 h-10 rounded-full border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/40 hover:bg-primary/5 transition-all duration-300"
+   233→                  >
+   234→                    <Icon className="w-4 h-4" />
+   235→                  </a>
+   236→                ))}
+   237→              </motion.div>
+   238→            </motion.div>
+   239→
+   240→            {/* Scroll indicator */}
+   241→            <motion.div
+   242→              initial={{ opacity: 0 }}
+   243→              animate={{ opacity: 1 }}
+   244→              transition={{ delay: 1.2, duration: 0.8 }}
+   245→              className="absolute bottom-10 left-1/2 -translate-x-1/2"
+   246→            >
+   247→              <a href="#about" className="flex flex-col items-center gap-2 text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+   248→                <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
+   249→                <ArrowDown className="w-4 h-4 animate-bounce" />
+   250→              </a>
+   251→            </motion.div>
+   252→          </div>
+   253→        </section>
+   254→
+   255→        {/* About Section */}
+   256→        <section id="about" className="py-24 sm:py-32 px-6">
+   257→          <div className="max-w-6xl mx-auto">
+   258→            <motion.div
+   259→              initial="hidden"
+   260→              whileInView="visible"
+   261→              viewport={{ once: true, margin: "-100px" }}
+   262→              variants={staggerContainer}
+   263→              className="grid md:grid-cols-2 gap-12 md:gap-16 items-center"
+   264→            >
+   265→              {/* Image placeholder */}
+   266→              <motion.div variants={fadeInUp} custom={0}>
+   267→                <div className="relative aspect-[4/5] rounded-2xl overflow-hidden glass-card">
+   268→                  <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5 flex items-center justify-center">
+   269→                    <div className="text-center space-y-4 p-8">
+   270→                      <div className="w-24 h-24 rounded-full bg-primary/10 border border-primary/20 mx-auto flex items-center justify-center">
+   271→                        <span className="text-3xl font-bold gradient-text">DS</span>
+   272→                      </div>
+   273→                      <p className="text-sm text-muted-foreground">
+   274→                        Your photo here
+   275→                      </p>
+   276→                    </div>
+   277→                  </div>
+   278→                  {/* Decorative elements */}
+   279→                  <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-xl bg-primary/5 border border-primary/10 -z-10" />
+   280→                  <div className="absolute -top-4 -left-4 w-24 h-24 rounded-xl bg-primary/5 border border-primary/10 -z-10" />
+   281→                </div>
+   282→              </motion.div>
+   283→
+   284→              {/* About text */}
+   285→              <motion.div variants={fadeInUp} custom={1} className="space-y-6">
+   286→                <div className="space-y-2">
+   287→                  <Badge
+   288→                    variant="outline"
+   289→                    className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] border-primary/30 text-primary/80"
+   290→                  >
+   291→                    About Me
+   292→                  </Badge>
+   293→                  <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+   294→                    Turning ideas into{" "}
+   295→                    <span className="gradient-text">digital reality</span>
+   296→                  </h2>
+   297→                </div>
+   298→                <div className="space-y-4 text-muted-foreground leading-relaxed">
+   299→                  <p>
+   300→                    I&apos;m Derrick Sinclair, a passionate developer who thrives on
+   301→                    building things that live on the internet. I specialize in
+   302→                    creating exceptional digital experiences that are fast,
+   303→                    accessible, and visually compelling.
+   304→                  </p>
+   305→                  <p>
+   306→                    With a strong foundation in both frontend and backend
+   307→                    technologies, I bring ideas to life through clean code and
+   308→                    thoughtful design. Every project is an opportunity to push
+   309→                    creative boundaries while maintaining technical excellence.
+   310→                  </p>
+   311→                </div>
+   312→                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+   313→                  <MapPin className="w-4 h-4 text-primary" />
+   314→                  <span>Based somewhere amazing</span>
+   315→                </div>
+   316→                <Separator className="bg-border/50" />
+   317→                <div className="grid grid-cols-3 gap-6 pt-2">
+   318→                  {[
+   319→                    { label: "Years Exp.", value: "5+" },
+   320→                    { label: "Projects", value: "30+" },
+   321→                    { label: "Happy Clients", value: "20+" },
+   322→                  ].map(({ label, value }) => (
+   323→                    <div key={label}>
+   324→                      <div className="text-2xl font-bold gradient-text">
+   325→                        {value}
+   326→                      </div>
+   327→                      <div className="text-xs text-muted-foreground mt-1">
+   328→                        {label}
+   329→                      </div>
+   330→                    </div>
+   331→                  ))}
+   332→                </div>
+   333→              </motion.div>
+   334→            </motion.div>
+   335→          </div>
+   336→        </section>
+   337→
+   338→        {/* Skills Section */}
+   339→        <section id="skills" className="py-24 sm:py-32 px-6">
+   340→          <div className="max-w-6xl mx-auto">
+   341→            <motion.div
+   342→              initial="hidden"
+   343→              whileInView="visible"
+   344→              viewport={{ once: true, margin: "-100px" }}
+   345→              variants={staggerContainer}
+   346→              className="space-y-12"
+   347→            >
+   348→              <motion.div variants={fadeInUp} custom={0} className="text-center space-y-3">
+   349→                <Badge
+   350→                  variant="outline"
+   351→                  className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] border-primary/30 text-primary/80"
+   352→                >
+   353→                  Skills & Tools
+   354→                </Badge>
+   355→                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+   356→                  My <span className="gradient-text">tech stack</span>
+   357→                </h2>
+   358→                <p className="text-muted-foreground max-w-xl mx-auto">
+   359→                  Technologies and tools I work with to bring ideas to life
+   360→                </p>
+   361→              </motion.div>
+   362→
+   363→              <motion.div variants={fadeInUp} custom={1} className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+   364→                {skills.map((skill, i) => (
+   365→                  <motion.div
+   366→                    key={skill.name}
+   367→                    initial={{ opacity: 0, scale: 0.9 }}
+   368→                    whileInView={{ opacity: 1, scale: 1 }}
+   369→                    viewport={{ once: true }}
+   370→                    transition={{ delay: i * 0.05, duration: 0.4 }}
+   371→                  >
+   372→                    <Card className="glass-card rounded-xl hover:scale-105 transition-all duration-300 cursor-default group">
+   373→                      <CardContent className="p-4 text-center">
+   374→                        <div className="text-sm font-medium group-hover:text-primary transition-colors">
+   375→                          {skill.name}
+   376→                        </div>
+   377→                        <div className="text-[10px] text-muted-foreground mt-1">
+   378→                          {skill.category}
+   379→                        </div>
+   380→                      </CardContent>
+   381→                    </Card>
+   382→                  </motion.div>
+   383→                ))}
+   384→              </motion.div>
+   385→
+   386→              {/* What I do cards */}
+   387→              <motion.div variants={fadeInUp} custom={2} className="grid sm:grid-cols-3 gap-6 pt-8">
+   388→                {[
+   389→                  {
+   390→                    icon: Code2,
+   391→                    title: "Frontend Dev",
+   392→                    description:
+   393→                      "Crafting pixel-perfect, responsive interfaces with modern frameworks and smooth animations.",
+   394→                  },
+   395→                  {
+   396→                    icon: Layers,
+   397→                    title: "Backend Systems",
+   398→                    description:
+   399→                      "Designing robust APIs, databases, and server architectures that scale effortlessly.",
+   400→                  },
+   401→                  {
+   402→                    icon: Zap,
+   403→                    title: "Performance",
+   404→                    description:
+   405→                      "Optimizing every layer of the stack for blazing fast load times and silky interactions.",
+   406→                  },
+   407→                ].map((item) => (
+   408→                  <Card
+   409→                    key={item.title}
+   410→                    className="glass-card rounded-2xl group hover:scale-[1.02] transition-all duration-300"
+   411→                  >
+   412→                    <CardContent className="p-6 space-y-4">
+   413→                      <div className="w-11 h-11 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+   414→                        <item.icon className="w-5 h-5 text-primary" />
+   415→                      </div>
+   416→                      <h3 className="font-semibold text-base">{item.title}</h3>
+   417→                      <p className="text-sm text-muted-foreground leading-relaxed">
+   418→                        {item.description}
+   419→                      </p>
+   420→                    </CardContent>
+   421→                  </Card>
+   422→                ))}
+   423→              </motion.div>
+   424→            </motion.div>
+   425→          </div>
+   426→        </section>
+   427→
+   428→        {/* Projects Section */}
+   429→        <section id="projects" className="py-24 sm:py-32 px-6">
+   430→          <div className="max-w-6xl mx-auto">
+   431→            <motion.div
+   432→              initial="hidden"
+   433→              whileInView="visible"
+   434→              viewport={{ once: true, margin: "-100px" }}
+   435→              variants={staggerContainer}
+   436→              className="space-y-12"
+   437→            >
+   438→              <motion.div variants={fadeInUp} custom={0} className="text-center space-y-3">
+   439→                <Badge
+   440→                  variant="outline"
+   441→                  className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] border-primary/30 text-primary/80"
+   442→                >
+   443→                  Featured Work
+   444→                </Badge>
+   445→                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+   446→                  Selected <span className="gradient-text">projects</span>
+   447→                </h2>
+   448→                <p className="text-muted-foreground max-w-xl mx-auto">
+   449→                  A curated collection of work I&apos;m proud of
+   450→                </p>
+   451→              </motion.div>
+   452→
+   453→              <motion.div variants={fadeInUp} custom={1} className="grid md:grid-cols-3 gap-6">
+   454→                {projects.map((project, i) => (
+   455→                  <motion.div
+   456→                    key={project.title}
+   457→                    initial={{ opacity: 0, y: 20 }}
+   458→                    whileInView={{ opacity: 1, y: 0 }}
+   459→                    viewport={{ once: true }}
+   460→                    transition={{ delay: i * 0.1, duration: 0.5 }}
+   461→                  >
+   462→                    <Card className="glass-card rounded-2xl group hover:scale-[1.02] transition-all duration-300 h-full flex flex-col">
+   463→                      {/* Project image placeholder */}
+   464→                      <div className="h-44 rounded-t-2xl bg-gradient-to-br from-primary/10 via-accent/10 to-primary/5 flex items-center justify-center border-b border-border/30">
+   465→                        <div className="text-center">
+   466→                          <Code2 className="w-8 h-8 text-primary/30 mx-auto mb-2" />
+   467→                          <span className="text-xs text-muted-foreground/50">
+   468→                            Screenshot
+   469→                          </span>
+   470→                        </div>
+   471→                      </div>
+   472→                      <CardContent className="p-6 space-y-4 flex-1 flex flex-col">
+   473→                        <h3 className="font-semibold text-lg group-hover:text-primary transition-colors">
+   474→                          {project.title}
+   475→                        </h3>
+   476→                        <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+   477→                          {project.description}
+   478→                        </p>
+   479→                        <div className="flex flex-wrap gap-2 pt-2">
+   480→                          {project.tags.map((tag) => (
+   481→                            <Badge
+   482→                              key={tag}
+   483→                              variant="secondary"
+   484→                              className="rounded-full px-2.5 py-0.5 text-[10px] font-medium"
+   485→                            >
+   486→                              {tag}
+   487→                            </Badge>
+   488→                          ))}
+   489→                        </div>
+   490→                        <a
+   491→                          href={project.link}
+   492→                          className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline mt-auto pt-2"
+   493→                        >
+   494→                          View Project
+   495→                          <ExternalLink className="w-3.5 h-3.5" />
+   496→                        </a>
+   497→                      </CardContent>
+   498→                    </Card>
+   499→                  </motion.div>
+   500→                ))}
+   501→              </motion.div>
+   502→            </motion.div>
+   503→          </div>
+   504→        </section>
+   505→
+   506→        {/* Journey / Timeline Section */}
+   507→        <section id="journey" className="py-24 sm:py-32 px-6">
+   508→          <div className="max-w-3xl mx-auto">
+   509→            <motion.div
+   510→              initial="hidden"
+   511→              whileInView="visible"
+   512→              viewport={{ once: true, margin: "-100px" }}
+   513→              variants={staggerContainer}
+   514→              className="space-y-12"
+   515→            >
+   516→              <motion.div variants={fadeInUp} custom={0} className="text-center space-y-3">
+   517→                <Badge
+   518→                  variant="outline"
+   519→                  className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] border-primary/30 text-primary/80"
+   520→                >
+   521→                  Experience
+   522→                </Badge>
+   523→                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+   524→                  My <span className="gradient-text">journey</span>
+   525→                </h2>
+   526→              </motion.div>
+   527→
+   528→              <motion.div variants={fadeInUp} custom={1} className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:h-full before:w-px before:bg-border/50">
+   529→                {timeline.map((item, i) => (
+   530→                  <motion.div
+   531→                    key={item.period}
+   532→                    initial={{ opacity: 0, x: -20 }}
+   533→                    whileInView={{ opacity: 1, x: 0 }}
+   534→                    viewport={{ once: true }}
+   535→                    transition={{ delay: i * 0.15, duration: 0.5 }}
+   536→                    className="relative pl-14"
+   537→                  >
+   538→                    {/* Timeline dot */}
+   539→                    <div className="absolute left-3 top-1 w-5 h-5 rounded-full border-2 border-primary/50 bg-background flex items-center justify-center">
+   540→                      <div className="w-2 h-2 rounded-full bg-primary" />
+   541→                    </div>
+   542→                    <Card className="glass-card rounded-xl">
+   543→                      <CardContent className="p-5 space-y-2">
+   544→                        <div className="flex items-center gap-3">
+   545→                          <Badge
+   546→                            variant="outline"
+   547→                            className="rounded-full px-2.5 py-0.5 text-[10px] font-medium border-primary/30 text-primary/80"
+   548→                          >
+   549→                            {item.period}
+   550→                          </Badge>
+   551→                        </div>
+   552→                        <h3 className="font-semibold text-base">{item.title}</h3>
+   553→                        <p className="text-sm text-muted-foreground leading-relaxed">
+   554→                          {item.description}
+   555→                        </p>
+   556→                      </CardContent>
+   557→                    </Card>
+   558→                  </motion.div>
+   559→                ))}
+   560→              </motion.div>
+   561→            </motion.div>
+   562→          </div>
+   563→        </section>
+   564→
+   565→        {/* Contact Section */}
+   566→        <section id="contact" className="py-24 sm:py-32 px-6">
+   567→          <div className="max-w-3xl mx-auto">
+   568→            <motion.div
+   569→              initial="hidden"
+   570→              whileInView="visible"
+   571→              viewport={{ once: true, margin: "-100px" }}
+   572→              variants={staggerContainer}
+   573→              className="space-y-8"
+   574→            >
+   575→              <motion.div variants={fadeInUp} custom={0} className="text-center space-y-4">
+   576→                <Badge
+   577→                  variant="outline"
+   578→                  className="rounded-full px-3 py-1 text-[10px] uppercase tracking-[0.15em] border-primary/30 text-primary/80"
+   579→                >
+   580→                  Get in Touch
+   581→                </Badge>
+   582→                <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+   583→                  Let&apos;s <span className="gradient-text">connect</span>
+   584→                </h2>
+   585→                <p className="text-muted-foreground max-w-md mx-auto">
+   586→                  Have a project in mind or just want to chat? I&apos;d love to hear from you.
+   587→                </p>
+   588→              </motion.div>
+   589→
+   590→              <motion.div variants={fadeInUp} custom={1}>
+   591→                <Card className="glass-card rounded-2xl">
+   592→                  <CardContent className="p-8 space-y-6">
+   593→                    <div className="grid sm:grid-cols-2 gap-4">
+   594→                      <div className="space-y-2">
+   595→                        <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+   596→                          Name
+   597→                        </label>
+   598→                        <input
+   599→                          type="text"
+   600→                          placeholder="Your name"
+   601→                          className="w-full rounded-lg bg-secondary/50 border border-border/50 px-4 py-2.5 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all"
+   602→                        />
+   603→                      </div>
+   604→                      <div className="space-y-2">
+   605→                        <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+   606→                          Email
+   607→                        </label>
+   608→                        <input
+   609→                          type="email"
+   610→                          placeholder="your@email.com"
+   611→                          className="w-full rounded-lg bg-secondary/50 border border-border/50 px-4 py-2.5 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all"
+   612→                        />
+   613→                      </div>
+   614→                    </div>
+   615→                    <div className="space-y-2">
+   616→                      <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
+   617→                        Message
+   618→                      </label>
+   619→                      <textarea
+   620→                        rows={5}
+   621→                        placeholder="Tell me about your project..."
+   622→                        className="w-full rounded-lg bg-secondary/50 border border-border/50 px-4 py-2.5 text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-primary/50 focus:border-primary/50 transition-all resize-none"
+   623→                      />
+   624→                    </div>
+   625→                    <Button className="w-full rounded-lg py-2.5 text-sm font-medium">
+   626→                      Send Message
+   627→                    </Button>
+   628→                  </CardContent>
+   629→                </Card>
+   630→              </motion.div>
+   631→            </motion.div>
+   632→          </div>
+   633→        </section>
+   634→      </main>
+   635→
+   636→      {/* Footer */}
+   637→      <footer className="border-t border-border/40 py-8 px-6">
+   638→        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+   639→          <div className="flex items-center gap-2">
+   640→            <Terminal className="w-4 h-4 text-primary/60" />
+   641→            <span className="text-sm text-muted-foreground">
+   642→              &copy; {new Date().getFullYear()} Derrick Sinclair. All rights reserved.
+   643→            </span>
+   644→          </div>
+   645→          <div className="flex items-center gap-4">
+   646→            {[
+   647→              { icon: Github, href: "https://github.com/derrickschool25-crypto" },
+   648→              { icon: Linkedin, href: "#" },
+   649→              { icon: Twitter, href: "#" },
+   650→              { icon: Mail, href: "mailto:hello@derrick.dev" },
+   651→            ].map(({ icon: Icon, href }, i) => (
+   652→              <a
+   653→                key={i}
+   654→                href={href}
+   655→                className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground/60 hover:text-foreground transition-colors"
+   656→              >
+   657→                <Icon className="w-4 h-4" />
+   658→              </a>
+   659→            ))}
+   660→          </div>
+   661→        </div>
+   662→      </footer>
+   663→    </div>
+   664→  );
+   665→}

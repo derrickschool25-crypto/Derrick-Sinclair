@@ -15,13 +15,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Derrick Sinclair",
-  description: "Personal portfolio of Derrick Sinclair",
+  description: "Marketing & Management Student at Valdosta State University | Aspiring Commercial Real Estate Professional",
   icons: {
     icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
   },
   openGraph: {
     title: "Derrick Sinclair",
-    description: "Personal portfolio",
+    description: "Marketing & Management Student | Commercial Real Estate",
     type: "website",
   },
 };
