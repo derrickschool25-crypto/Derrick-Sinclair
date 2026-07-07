@@ -9,7 +9,6 @@ import {
   MapPin,
   ArrowDown,
   Sparkles,
-  Building2,
   TrendingUp,
   Handshake,
   ExternalLink,
@@ -38,40 +37,40 @@ const staggerContainer = {
 };
 
 const interests = [
-  { name: "Commercial RE", category: "Focus" },
-  { name: "Market Analysis", category: "Skill" },
-  { name: "Financial Modeling", category: "Skill" },
-  { name: "Brand Strategy", category: "Marketing" },
-  { name: "Consumer Behavior", category: "Marketing" },
-  { name: "Operations Mgmt", category: "Business" },
-  { name: "Negotiation", category: "Skill" },
-  { name: "Excel & Sheets", category: "Tool" },
-  { name: "Canva", category: "Design" },
-  { name: "Public Speaking", category: "Soft Skill" },
-  { name: "Networking", category: "Growth" },
-  { name: "Investment Analysis", category: "Focus" },
+  { name: "Hard Working", category: "Trait" },
+  { name: "Team Player", category: "Trait" },
+  { name: "Coachable", category: "Trait" },
+  { name: "Marketing", category: "Major" },
+  { name: "Management", category: "Major" },
+  { name: "Communication", category: "Skill" },
+  { name: "Problem Solving", category: "Skill" },
+  { name: "Time Management", category: "Skill" },
+  { name: "Adaptable", category: "Trait" },
+  { name: "Reliable", category: "Trait" },
+  { name: "Positive Attitude", category: "Trait" },
+  { name: "Eager to Learn", category: "Trait" },
 ];
 
 const highlights = [
   {
-    title: "Academic Excellence",
+    title: "Valdosta State University",
     description:
-      "Maintaining a 3.54 GPA as a Marketing & Management double-focus student at Valdosta State University, consistently performing at a high level across business coursework.",
+      "Currently a sophomore studying Marketing and Management. Holding a 3.54 GPA while being a full-time student and staying involved on campus.",
     tags: ["Marketing", "Management", "3.54 GPA"],
     link: "#",
   },
   {
-    title: "Commercial Real Estate",
+    title: "Lowndes High School",
     description:
-      "Building foundational knowledge in commercial real estate — from property valuation and market trends to lease analysis and investment strategies that drive long-term value.",
-    tags: ["Real Estate", "Investment", "Analysis"],
+      "Graduated from Lowndes High School right here in Valdosta. Those years helped shape who I am and pushed me to take the next step.",
+    tags: ["Lowndes High", "Valdosta", "Graduate"],
     link: "#",
   },
   {
-    title: "Leadership & Growth",
+    title: "What Drives Me",
     description:
-      "Active in campus life and professional development, seeking every opportunity to grow as a future business leader and expand my network in the industry.",
-    tags: ["Leadership", "Networking", "Growth"],
+      "I want to make something of myself and make the people around me proud. Still figuring out the details, but the work ethic is there.",
+    tags: ["Driven", "Growing", "Focused"],
     link: "#",
   },
 ];
@@ -81,19 +80,19 @@ const timeline = [
     period: "Now",
     title: "Sophomore at Valdosta State University",
     description:
-      "Pursuing a degree in Marketing & Management with a 3.54 GPA. Deepening knowledge in business strategy, consumer behavior, and commercial real estate markets.",
+      "Studying Marketing & Management with a 3.54 GPA. Taking business classes, meeting new people, and figuring out what comes next.",
   },
   {
     period: "Freshman Year",
-    title: "Foundation Building",
+    title: "First Year of College",
     description:
-      "Completed foundational business courses, joined student organizations, and discovered a strong passion for commercial real estate and investment strategy.",
+      "Got adjusted to college life, knocked out gen-ed courses, and started learning the basics of business and marketing.",
   },
   {
     period: "High School",
-    title: "Getting Started",
+    title: "Lowndes High School",
     description:
-      "Graduated high school with a drive to succeed in business. Developed early interests in marketing, entrepreneurship, and understanding how value is created.",
+      "Graduated from Lowndes High School in Valdosta, GA. Made good memories and got ready for the next chapter.",
   },
 ];
 
@@ -191,8 +190,8 @@ export default function Home() {
                 custom={2}
                 className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
               >
-                Marketing & Management student at VSU with a passion for
-                commercial real estate. Building the foundation for something great.
+                Marketing & Management student at VSU. Hard-working,
+                driven, and always looking to grow.
               </motion.p>
 
               <motion.div
@@ -296,24 +295,24 @@ export default function Home() {
                     About Me
                   </Badge>
                   <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-                    Driven by ambition,{" "}
-                    <span className="gradient-text">grounded in purpose</span>
+                    Just a guy{" "}
+                    <span className="gradient-text">putting in the work</span>
                   </h2>
                 </div>
                 <div className="space-y-4 text-muted-foreground leading-relaxed">
                   <p>
-                    I&apos;m Derrick Sinclair, a 19-year-old sophomore at Valdosta
-                    State University studying Marketing and Management. I&apos;m
-                    building a strong academic foundation with a 3.54 GPA while
-                    pursuing my passion for commercial real estate and investment
-                    strategy.
+                    I&apos;m Derrick Sinclair, a 19-year-old sophomore at
+                    Valdosta State University studying Marketing and Management.
+                    I graduated from Lowndes High School right here in Valdosta
+                    and decided to stay close to home for college.
                   </p>
                   <p>
-                    Beyond the classroom, I&apos;m focused on developing the
-                    skills and network needed to succeed in the business world.
-                    Whether it&apos;s analyzing market trends, understanding
-                    consumer behavior, or exploring real estate opportunities, I
-                    bring curiosity and dedication to everything I do.
+                    I&apos;m a hard worker who shows up and puts in the effort,
+                    whether that&apos;s in class or wherever else I need to be.
+                    I get along with people, I&apos;m coachable, and I try to
+                    keep a positive attitude no matter what&apos;s going on.
+                    I&apos;m still figuring out exactly what career I want,
+                    but I know I want to do something I can be proud of.
                   </p>
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -406,22 +405,22 @@ export default function Home() {
               >
                 {[
                   {
-                    icon: Building2,
-                    title: "Commercial Real Estate",
+                    icon: Target,
+                    title: "Hard Working",
                     description:
-                      "Exploring property valuation, lease analysis, cap rates, and the fundamentals of commercial real estate investment and development.",
-                  },
-                  {
-                    icon: TrendingUp,
-                    title: "Marketing Strategy",
-                    description:
-                      "Understanding brand positioning, digital marketing, consumer psychology, and data-driven strategies that connect businesses with their audiences.",
+                      "I believe in showing up and putting in the effort, even when nobody is watching. That is just how I was raised.",
                   },
                   {
                     icon: Handshake,
-                    title: "Management & Leadership",
+                    title: "Team Player",
                     description:
-                      "Developing leadership skills, understanding organizational behavior, and learning how to build and manage high-performing teams.",
+                      "I work well with others and know that most things worth doing are better done together. I try to pull my weight.",
+                  },
+                  {
+                    icon: TrendingUp,
+                    title: "Always Growing",
+                    description:
+                      "I am not perfect, but I try to learn from my mistakes and get a little better every day. College has been a big part of that.",
                   },
                 ].map((item) => (
                   <Card
@@ -656,12 +655,11 @@ export default function Home() {
                           </span>
                         </div>
                         <p className="text-sm text-muted-foreground leading-relaxed">
-                          Focused on building a comprehensive understanding of
-                          business principles, from marketing strategy and
-                          consumer behavior to organizational management and
-                          leadership. Actively seeking opportunities to apply
-                          classroom knowledge to real-world business challenges,
-                          particularly in the commercial real estate sector.
+                          Learning the fundamentals of business,
+                          from marketing principles to management concepts
+                          and how organizations operate. Still early in the
+                          program, but enjoying it and doing my best to
+                          take it seriously.
                         </p>
                       </div>
                     </div>
