@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   Linkedin,
   Instagram,
@@ -225,9 +226,9 @@ export default function Home() {
                 className="flex justify-center gap-3 pt-2"
               >
                 {[
-                  { icon: Linkedin, href: "#", label: "LinkedIn" },
-                  { icon: Instagram, href: "#", label: "Instagram" },
-                  { icon: Mail, href: "mailto:derrick@example.com", label: "Email" },
+                  { icon: Linkedin, href: "https://www.linkedin.com/search/results/people/?keywords=Derrick%20Sinclair%20Valdosta%20Georgia", label: "LinkedIn" },
+                  { icon: Instagram, href: "https://www.instagram.com/derrick10s/", label: "Instagram" },
+                  { icon: Mail, href: "mailto:derrickschool25@gmail.com", label: "Email" },
                 ].map(({ icon: Icon, href, label }) => (
                   <a
                     key={label}
@@ -273,18 +274,13 @@ export default function Home() {
               {/* Image placeholder */}
               <motion.div variants={fadeInUp} custom={0}>
                 <div className="relative aspect-[4/5] rounded-2xl overflow-hidden glass-card">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-primary/3 flex items-center justify-center">
-                    <div className="text-center space-y-4 p-8">
-                      <div className="w-28 h-28 rounded-full bg-primary/8 border border-primary/15 mx-auto flex items-center justify-center">
-                        <span className="text-4xl font-bold gradient-text">
-                          DS
-                        </span>
-                      </div>
-                      <p className="text-xs text-muted-foreground/60">
-                        Add your photo here
-                      </p>
-                    </div>
-                  </div>
+                  <Image
+                    src="/derrick-photo.PNG"
+                    alt="Derrick Sinclair"
+                    fill
+                    className="object-cover object-top"
+                    priority
+                  />
                   <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-xl bg-primary/3 border border-primary/8 -z-10" />
                   <div className="absolute -top-4 -left-4 w-24 h-24 rounded-xl bg-primary/3 border border-primary/8 -z-10" />
                 </div>
@@ -762,9 +758,9 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4">
             {[
-              { icon: Linkedin, href: "#" },
-              { icon: Instagram, href: "#" },
-              { icon: Mail, href: "mailto:derrick@example.com" },
+              { icon: Linkedin, href: "https://www.linkedin.com/search/results/people/?keywords=Derrick%20Sinclair%20Valdosta%20Georgia" },
+              { icon: Instagram, href: "https://www.instagram.com/derrick10s/" },
+              { icon: Mail, href: "mailto:derrickschool25@gmail.com" },
             ].map(({ icon: Icon, href }, i) => (
               <a
                 key={i}
